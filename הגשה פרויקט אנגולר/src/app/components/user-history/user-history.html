@@ -1,0 +1,29 @@
+<div class="container mt-5">
+  <h2>מעקב פעולות משתמש</h2>
+  
+  <div class="mb-3">
+    <button class="btn btn-secondary me-2" (click)="sortNewest()">הכי חדש קודם ⬇️</button>
+    <button class="btn btn-secondary" (click)="sortOldest()">הכי ישן קודם ⬆️</button>
+  </div>
+
+  <table class="table table-striped border">
+    <thead class="table-dark">
+      <tr>
+        <th>זמן</th>
+        <th>פעולה</th>
+        <th>מוצר</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let action of actions">
+        <td>{{ action.date | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+        <td>{{ action.name }}</td>
+        <td>{{ action.productName }}</td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <div *ngIf="actions.length === 0" class="alert alert-info">
+    עדיין לא בוצעו פעולות באתר.
+  </div>
+</div>

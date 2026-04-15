@@ -1,0 +1,56 @@
+
+<div class="row">
+    <div class="container mb-4 text-center">
+  <h3 class="mb-3">בחר קטגוריה:</h3>
+  <div class="btn-group" role="group">
+    <button type="button" class="btn btn-outline-dark" (click)="setCategory('הכל')">הכל</button>
+    <button type="button" class="btn btn-outline-success" (click)="setCategory('קמפינג')">קמפינג</button>
+    <button type="button" class="btn btn-outline-primary" (click)="setCategory('תיקים')">תיקים</button>
+    <button type="button" class="btn btn-outline-danger" (click)="setCategory('נעליים')">נעליים</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="setCategory('אביזרים')">שונות</button>
+  </div>
+</div>
+<div class="row">
+  @for (prod of allProducts; track prod.id) {
+    @if (selectedCategory === 'הכל' || prod.category === selectedCategory) {
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img [src]="prod.image" class="card-img-top" style="height: 200px; object-fit: cover;" alt="product image">
+          
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ prod.name }}</h5>
+            
+            <p class="card-text text-muted">{{ prod.description }}</p>
+            
+            <p [innerHTML]="prod.price | priceColor: prod.category"></p>
+            
+            <button class="btn btn-primary w-100" (click)="openDetails(prod)">פרטים נוספים</button>
+          </div>
+        </div>
+      </div>
+    }
+  }
+  @if (selectedProduct) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal d-block" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title">{{ selectedProduct.name }}</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeDetails()"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img [src]="selectedProduct.image" class="img-fluid mb-3" style="max-height: 250px;">
+          <p class="fw-bold text-primary">מחיר: {{ selectedProduct.price | number:'1.2-2' }} ₪</p>
+          <hr>
+          <p>{{ selectedProduct.longDescription }}</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeDetails()">סגור</button>
+          <button type="button" class="btn btn-success" (click)="addToCart(selectedProduct)">הוסף לסל הקניות</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+</div>
